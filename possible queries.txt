@@ -1,0 +1,27 @@
+-- View all employees
+SELECT * FROM employee;
+
+-- Count total employees
+SELECT COUNT(*) as total_employees FROM employee;
+
+-- View distinct job titles
+SELECT DISTINCT jobtype FROM employee;
+-- Average salary by city (forces MapReduce)
+
+-- Average salary by city (forces MapReduce)
+SELECT city, AVG(salary) as avg_salary, COUNT(*) as emp_count
+FROM employee
+GROUP BY city;
+
+-- Maximum bonus by department
+SELECT department_id, MAX(bonus) as max_bonus
+FROM employee
+GROUP BY department_id;
+
+-- Total salary cost per job title
+SELECT jobtype, SUM(salary) as total_salary_cost
+FROM employee
+GROUP BY jobtype;
+SELECT storelocation, AVG(salary) as avg_salary, COUNT(*) as emp_count
+FROM employee
+GROUP BY storelocation;
